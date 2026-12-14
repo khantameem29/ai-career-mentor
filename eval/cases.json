@@ -1,0 +1,52 @@
+{
+  "role_matching": [
+    {"query": "someone who builds chatbots on top of GPT", "expected": "ai-engineer"},
+    {"query": "prompt engineer building RAG systems", "expected": "ai-engineer"},
+    {"query": "developer building AI agents with tool calling", "expected": "ai-engineer"},
+    {"query": "LLM application developer", "expected": "ai-engineer"},
+    {"query": "server side developer writing APIs", "expected": "backend-engineer"},
+    {"query": "microservices engineer using Go and Kafka", "expected": "backend-engineer"},
+    {"query": "Java Spring developer", "expected": "backend-engineer"},
+    {"query": "train neural networks for image recognition", "expected": "ml-engineer"},
+    {"query": "deploy and monitor machine learning models in production", "expected": "ml-engineer"},
+    {"query": "deep learning researcher", "expected": "ml-engineer"},
+    {"query": "analyse A/B tests and build dashboards for business teams", "expected": "data-scientist"},
+    {"query": "statistician who predicts customer churn", "expected": "data-scientist"},
+    {"query": "build apps end to end with React and Node", "expected": "full-stack-developer"},
+    {"query": "MERN stack engineer", "expected": "full-stack-developer"},
+    {"query": "UI engineer focused on accessibility and CSS", "expected": "frontend-developer"},
+    {"query": "convert Figma designs into responsive web pages", "expected": "frontend-developer"},
+    {"query": "manage Kubernetes clusters and CI/CD pipelines", "expected": "devops-engineer"},
+    {"query": "infrastructure as code with Terraform on AWS", "expected": "devops-engineer"},
+    {"query": "on-call reliability engineer", "expected": "devops-engineer"},
+    {"query": "build batch pipelines with Spark and Airflow", "expected": "data-engineer"},
+    {"query": "data warehouse developer using dbt and Snowflake", "expected": "data-engineer"},
+    {"query": "streaming data engineer working with Kafka", "expected": "data-engineer"}
+  ],
+  "skill_extraction": [
+    {
+      "text": "Software engineer intern. Built Go microservices with REST APIs, RabbitMQ and PostgreSQL. Containerised with Docker, monitored with Prometheus. Comfortable with Git and SQL.",
+      "expected": ["Go", "Microservices", "REST APIs", "RabbitMQ", "PostgreSQL", "Docker", "Monitoring", "Git", "SQL"]
+    },
+    {
+      "text": "Built a RAG chatbot using LangChain, a FAISS vector store and Hugging Face embeddings with the Gemini API. Orchestrated steps with LangGraph. Python3, FastAPI.",
+      "expected": ["RAG", "LangChain", "Vector Databases", "Hugging Face", "Embeddings", "LLMs", "LangGraph", "Python", "FastAPI"]
+    },
+    {
+      "text": "Frontend developer: React, Next.js, TypeScript, Tailwind, HTML5, CSS3. Unit tests with Jest. Deployed with GitHub Actions.",
+      "expected": ["React", "Next.js", "TypeScript", "Tailwind CSS", "HTML", "CSS", "Unit Testing", "CI/CD", "Git"]
+    },
+    {
+      "text": "Data analyst. Daily SQL in BigQuery, Pandas and NumPy for analysis, A/B testing and hypothesis testing, dashboards in Power BI. Some scikit-learn models.",
+      "expected": ["SQL", "Data Warehousing", "Pandas", "NumPy", "Statistics", "Data Visualization", "scikit-learn"]
+    },
+    {
+      "text": "DevOps: Linux administration, bash scripts, Kubernetes (k8s), Terraform on AWS EC2, Jenkins pipelines, Grafana dashboards. Let's go over my experience.",
+      "expected": ["Linux", "Bash", "Kubernetes", "Terraform", "AWS", "CI/CD", "Monitoring"]
+    },
+    {
+      "text": "Fine-tuned a BERT model with LoRA in PyTorch for NLP classification; tracked experiments with MLflow; built CNNs for computer vision.",
+      "expected": ["Fine-tuning", "PyTorch", "NLP", "MLflow", "Computer Vision"]
+    }
+  ]
+}
