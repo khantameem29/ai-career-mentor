@@ -7,6 +7,8 @@
 
 **Upload your resume, search for any role you want, and get a skill-gap analysis with a week-by-week learning plan.**
 
+**[Live demo →](https://khantameem29.github.io/ai-career-mentor/)** — runs entirely in your browser (transformers.js embeddings + the same hybrid retrieval and gap scoring as the Python service); your resume never leaves your device. The full version in this repo adds the FastAPI service, the LangGraph workflow and Gemini.
+
 AI Career Mentor matches a free-text target role ("GenAI engineer", "someone who builds Spark pipelines") to a role profile using semantic search, reads the candidate's resume, finds the skills they are missing, and builds a personalised learning plan grounded in a curated knowledge base of real learning resources and portfolio project ideas. Progress streams to the browser live as each step of the pipeline finishes.
 
 | Dark theme | Light theme |
