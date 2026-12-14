@@ -4,7 +4,7 @@ Embedding model: `sentence-transformers/all-MiniLM-L6-v2`
 
 ## Role matching (semantic retrieval)
 
-**Top-1 accuracy: 91%** · Top-2 accuracy: 100% · 22 paraphrased queries · 14 ms per query
+**Top-1 accuracy: 86%** · Top-2 accuracy: 100% · 22 paraphrased queries · 19 ms per query
 
 | Query | Expected | Predicted | |
 |---|---|---|---|
@@ -23,7 +23,7 @@ Embedding model: `sentence-transformers/all-MiniLM-L6-v2`
 | build apps end to end with React and Node | full-stack-developer | frontend-developer | ❌ |
 | MERN stack engineer | full-stack-developer | full-stack-developer | ✅ |
 | UI engineer focused on accessibility and CSS | frontend-developer | frontend-developer | ✅ |
-| convert Figma designs into responsive web pages | frontend-developer | frontend-developer | ✅ |
+| convert Figma designs into responsive web pages | frontend-developer | ui-ux-designer | ❌ |
 | manage Kubernetes clusters and CI/CD pipelines | devops-engineer | devops-engineer | ✅ |
 | infrastructure as code with Terraform on AWS | devops-engineer | devops-engineer | ✅ |
 | on-call reliability engineer | devops-engineer | backend-engineer | ❌ |

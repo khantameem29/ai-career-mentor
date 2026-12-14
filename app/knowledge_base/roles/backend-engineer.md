@@ -26,6 +26,8 @@ Backend Engineers build the services, APIs and data layers behind applications. 
 - **Kubernetes** — orchestrating containers in production.
 - **CI/CD** — automated build, test and deploy.
 - **gRPC** — fast typed service-to-service APIs.
+- **Spring Boot** — the standard framework for Java backends.
+- **Java** — the most common enterprise backend language.
 - **Linux** — servers, processes and debugging in production.
 
 ## What the Job Looks Like

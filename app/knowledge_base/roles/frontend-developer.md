@@ -19,6 +19,7 @@ Frontend Developers build the parts of an application people see and use. They c
 - **Tailwind CSS** — utility-first styling.
 - **Unit Testing** — component tests.
 - **Data Visualization** — charts in dashboards.
+- **Figma** — reading designs and handing off specs from designers.
 - **CI/CD** — preview deployments.
 
 ## What the Job Looks Like

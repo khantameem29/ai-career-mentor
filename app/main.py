@@ -67,11 +67,18 @@ class Mentor:
 
     def _result(self, target_role: str, s: dict) -> AnalysisResult:
         candidates = [RoleCandidate(id=m.role_id, title=m.title, confidence=m.score) for m in s["role_matches"]]
+        role = s["role"]
+        if s["role_source"] == "generated":
+            matched, alternatives = RoleCandidate(id=role.id, title=role.title, confidence=1.0), candidates[:2]
+        else:
+            matched, alternatives = candidates[0], candidates[1:3]
         return AnalysisResult(
             mode="gemini" if self.llm and not s.get("fallbacks") else "offline",
             target_role=target_role,
-            matched_role=candidates[0],
-            alternative_roles=candidates[1:3],
+            role_source=s["role_source"],
+            notice=s.get("role_notice"),
+            matched_role=matched,
+            alternative_roles=alternatives,
             profile=s["profile"],
             match_score=s["match_score"],
             matched_skills=s["matched_skills"],

@@ -42,6 +42,18 @@ class LearningPlan(BaseModel):
     interview_tips: list[str]
 
 
+class GeneratedRole(BaseModel):
+    """A role profile generated on the fly for a job title that is not in the knowledge base."""
+
+    title: str = Field(description="Clean, properly capitalised job title")
+    overview: str = Field(description="2-3 sentences on what the role does")
+    core_skills: list[str] = Field(description="5-8 skills every entry-level hire needs")
+    nice_skills: list[str] = Field(description="4-7 skills that make a candidate stand out")
+    responsibilities: list[str]
+    interview_focus: list[str]
+    projects: list[ProjectSuggestion] = Field(description="2-3 portfolio projects")
+
+
 # ---- API response -----------------------------------------------------------
 
 class RoleCandidate(BaseModel):
@@ -71,6 +83,8 @@ class TraceStep(BaseModel):
 class AnalysisResult(BaseModel):
     mode: Literal["gemini", "offline"]
     target_role: str
+    role_source: Literal["knowledge_base", "generated", "closest_match"]
+    notice: str | None = None
     matched_role: RoleCandidate
     alternative_roles: list[RoleCandidate]
     profile: CandidateProfile

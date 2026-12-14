@@ -1,7 +1,7 @@
 # Data Scientist
 
 ## Overview
-Also known as: Data Analyst, Analytics Engineer (junior), Business Data Scientist, Decision Scientist.
+Also known as: Applied Data Scientist, Business Data Scientist, Decision Scientist, Quantitative Analyst.
 
 Data Scientists turn data into decisions. They explore data, run experiments, build predictive models and communicate findings to non-technical teams. Storytelling and statistics matter as much as modelling.
 

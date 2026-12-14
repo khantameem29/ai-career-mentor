@@ -129,9 +129,11 @@ class KnowledgeBase:
         return [d for d, _ in self._search(query, k, {"doc_type": "role", "role_id": role_id})]
 
     def find_resource(self, skill: str) -> Resource | None:
-        """Retrieve learning material for a skill, preferring the exact skill section."""
-        hits = self._search(f"How to learn {skill}", 3, {"doc_type": "resource"})
-        for doc, _ in hits:
-            if doc.metadata["skill"].lower() == skill.lower():
-                return self.resources[doc.metadata["skill"]]
-        return self.resources.get(skill) or (self.resources[hits[0][0].metadata["skill"]] if hits else None)
+        """Retrieve learning material for a skill. Only an exact skill match counts, so a
+        skill without curated resources never gets links for a different skill."""
+        if skill not in self.resources:
+            return None
+        for doc, _ in self._search(f"How to learn {skill}", 3, {"doc_type": "resource"}):
+            if doc.metadata["skill"] == skill:
+                return self.resources[skill]
+        return self.resources[skill]

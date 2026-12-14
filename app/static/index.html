@@ -8,10 +8,23 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><path d='M9 21l5-10 4 7 2-3 3 6' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/static/styles.css" />
+  <script>
+    // Apply the saved (or system) theme before first paint to avoid a flash.
+    (function () {
+      var saved = localStorage.getItem("acm-theme");
+      var theme = saved || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
 </head>
 <body>
+  <div class="bg-fx" aria-hidden="true">
+    <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+    <div class="noise"></div>
+  </div>
+
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a class="brand" href="/">
@@ -23,14 +36,19 @@
       <div class="topbar-right">
         <span id="mode-badge" class="badge badge-muted" title="Which engine is generating the analysis">Connecting…</span>
         <a class="ghost-link" href="/docs" target="_blank" rel="noopener">API docs</a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch theme" title="Switch dark / light">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8L6 18M18 6l1.8-1.8"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 019.5 3.5a8.5 8.5 0 1011 11z"/></svg>
+        </button>
       </div>
     </div>
   </header>
 
   <section class="hero">
-    <div class="wrap">
-      <p class="eyebrow">RAG · LangGraph · Skill-gap analysis</p>
-      <h1>Find your skill gaps.<br /><span class="grad">Get a plan to close them.</span></h1>
+    <div class="grid-floor" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <p class="eyebrow"><span class="blink">●</span> RAG · LangGraph · Skill-gap analysis</p>
+      <h1><span class="glitch" data-text="Find your skill gaps.">Find your skill gaps.</span><br /><span class="grad">Get a plan to close them.</span></h1>
       <p class="lede">Upload your resume and name the role you want. The mentor matches it to a role profile, compares your skills, and builds a week-by-week learning plan with real resources and portfolio projects.</p>
     </div>
   </section>
@@ -39,8 +57,9 @@
     <form id="analyze-form" class="card form-card" novalidate>
       <div class="field">
         <label for="target-role">Target role</label>
-        <input id="target-role" name="target_role" list="role-options" placeholder="e.g. AI Engineer, Golang developer, SRE" required autocomplete="off" />
+        <input id="target-role" name="target_role" list="role-options" placeholder="Search any role: AI Engineer, Android developer, SOC analyst, Game developer…" required autocomplete="off" />
         <datalist id="role-options"></datalist>
+        <p class="hint">Type any job title. Popular picks:</p>
         <div id="role-chips" class="chips chips-suggest"></div>
       </div>
 

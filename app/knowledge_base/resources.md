@@ -370,3 +370,130 @@ Why: The core of most technical interview rounds.
 - [NeetCode roadmap](https://neetcode.io/roadmap)
 - [LeetCode Top Interview 150](https://leetcode.com/studyplan/top-interview-150/)
 Practice: Solve two problems a day by topic, and re-solve the ones you got wrong a week later.
+
+## Kotlin
+Why: The official language for modern Android development.
+- [Kotlin docs: getting started](https://kotlinlang.org/docs/getting-started.html)
+Practice: Build a small Kotlin command-line app, then port its logic into an Android screen.
+
+## Swift
+Why: The language for iPhone, iPad and Mac apps.
+- [Swift documentation](https://www.swift.org/documentation/)
+- [Develop in Swift tutorials](https://developer.apple.com/tutorials/develop-in-swift/)
+Practice: Build a SwiftUI to-do app with local persistence.
+
+## Flutter
+Why: One codebase for Android, iOS and web apps.
+- [Flutter: get started](https://docs.flutter.dev/get-started)
+Practice: Build a weather app that calls a public API and works on Android and iOS.
+
+## React Native
+Why: Build mobile apps with React and JavaScript.
+- [React Native: getting started](https://reactnative.dev/docs/getting-started)
+Practice: Turn one of your React web apps into a mobile app with navigation and offline storage.
+
+## Android
+Why: The world's most-used mobile platform.
+- [Android Basics with Compose](https://developer.android.com/courses/android-basics-compose/course)
+Practice: Publish a small app with Jetpack Compose, a list screen and a detail screen.
+
+## iOS
+Why: A high-value mobile platform with its own design and review rules.
+- [Apple developer tutorials](https://developer.apple.com/tutorials/app-dev-training)
+Practice: Ship a TestFlight build of a simple app to a friend.
+
+## Firebase
+Why: Auth, database, storage and push notifications without running your own backend.
+- [Firebase documentation](https://firebase.google.com/docs)
+Practice: Add sign-in and a real-time database to a mobile or web app.
+
+## Networking
+Why: Security, cloud and backend work all depend on how networks really behave.
+- [Computer Networking: Professor Messer Network+](https://www.professormesser.com/network-plus/n10-009/n10-009-video/n10-009-training-course/)
+- [How DNS works](https://howdns.works/)
+Practice: Capture and explain an HTTP request end to end in Wireshark.
+
+## Security Fundamentals
+Why: Every security role starts with threats, controls and the most common web vulnerabilities.
+- [OWASP Top 10](https://owasp.org/www-project-top-ten/)
+- [Professor Messer Security+](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/sy0-701-comptia-security-plus-course/)
+Practice: Find and fix three OWASP Top 10 issues in a deliberately vulnerable app.
+
+## Penetration Testing
+Why: Finding weaknesses the way an attacker would.
+- [TryHackMe learning paths](https://tryhackme.com/paths)
+- [PortSwigger Web Security Academy](https://portswigger.net/web-security)
+Practice: Complete 10 Web Security Academy labs and write up how you solved each one.
+
+## SIEM
+Why: Security operations teams detect and investigate attacks from logs in a SIEM.
+- [Splunk free training](https://www.splunk.com/en_us/training/free-courses/overview.html)
+Practice: Ingest web server logs into a free SIEM and build an alert for brute-force logins.
+
+## Test Automation
+Why: Automated tests catch regressions on every release.
+- [Playwright documentation](https://playwright.dev/docs/intro)
+- [Selenium documentation](https://www.selenium.dev/documentation/)
+Practice: Automate the sign-up and checkout flows of a demo shop and run them in CI.
+
+## API Testing
+Why: Most bugs in modern apps hide in the APIs behind the UI.
+- [Postman Learning Center](https://learning.postman.com/docs/introduction/overview/)
+Practice: Write a Postman collection with assertions for every endpoint of a public API.
+
+## Manual Testing
+Why: Good test cases and clear bug reports are the foundation of quality work.
+- [ISTQB Foundation syllabus](https://www.istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/)
+Practice: Write 30 test cases for a login page, including edge cases, and log bugs you find.
+
+## Figma
+Why: The standard design and prototyping tool for product teams.
+- [Figma Learn](https://help.figma.com/hc/en-us/categories/360002051613)
+Practice: Redesign one screen of an app you use daily and make it clickable.
+
+## UI/UX Design
+Why: Products succeed when they are easy and pleasant to use.
+- [Google UX Design Certificate](https://www.coursera.org/professional-certificates/google-ux-design)
+- [Laws of UX](https://lawsofux.com/)
+Practice: Write a case study that takes one feature from problem to final design.
+
+## User Research
+Why: Designs should be based on what users actually do and need.
+- [Nielsen Norman Group articles](https://www.nngroup.com/articles/)
+Practice: Interview five people about a problem and summarise patterns in an affinity map.
+
+## Wireframing
+Why: Fast, low-fidelity layouts test ideas before anything is built.
+- [Wireframing guide (Figma)](https://www.figma.com/resource-library/what-is-wireframing/)
+Practice: Sketch three different layouts for the same screen and test them with two people.
+
+## Design Systems
+Why: Reusable components keep large products consistent.
+- [Design Systems Handbook](https://www.designbetter.co/design-systems-handbook)
+Practice: Build a small component library in Figma with buttons, inputs and cards in two themes.
+
+## Excel
+Why: Still the most common analysis tool in business teams.
+- [Excel help and learning](https://support.microsoft.com/en-us/excel)
+Practice: Build a sales dashboard with pivot tables, XLOOKUP and charts.
+
+## Product Management
+Why: Deciding what to build and why is the core of the product role.
+- [Product School blog](https://productschool.com/blog)
+- [Lenny's Newsletter](https://www.lennysnewsletter.com/)
+Practice: Write a one-page PRD for a feature in an app you use, with success metrics.
+
+## Agile
+Why: Most software teams plan and ship work in Agile cycles.
+- [The Scrum Guide](https://scrumguides.org/scrum-guide.html)
+Practice: Run a two-week personal sprint with a board, a goal and a retrospective.
+
+## Product Analytics
+Why: Data tells you whether a feature actually worked.
+- [Mixpanel guides](https://docs.mixpanel.com/guides)
+Practice: Define the funnel and KPIs for a sign-up flow and explain what you would change.
+
+## Communication
+Why: Clear writing and speaking decide how far your work gets noticed.
+- [Writing for the web (NN/g)](https://www.nngroup.com/articles/writing-for-the-web/)
+Practice: Present one of your projects in five minutes and ask for feedback on clarity.

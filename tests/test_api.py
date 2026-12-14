@@ -72,3 +72,10 @@ def test_analyze_stream_emits_steps_then_result(client):
 def test_analyze_stream_validates_before_streaming(client):
     res = client.post("/api/analyze/stream", data={"target_role": "AI Engineer", "profile_text": "hi"})
     assert res.status_code == 422
+
+
+def test_analyze_unknown_role_returns_notice(client):
+    res = client.post("/api/analyze", data={"target_role": "marine biologist", "profile_text": PROFILE})
+    body = res.json()
+    assert body["role_source"] == "closest_match"
+    assert "marine biologist" in body["notice"]

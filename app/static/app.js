@@ -36,6 +36,14 @@ function el(tag, attrs = {}, ...children) {
 
 const chip = (text, kind = "") => el("span", { class: `chip ${kind}`, text });
 
+/* ---------- theme ---------- */
+
+$("#theme-toggle").addEventListener("click", () => {
+  const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+  document.documentElement.dataset.theme = next;
+  localStorage.setItem("acm-theme", next);
+});
+
 /* ---------- startup ---------- */
 
 async function loadMeta() {
@@ -55,9 +63,13 @@ async function loadMeta() {
     }
     const list = $("#role-options");
     const chips = $("#role-chips");
+    const seen = new Set();
     for (const role of roles) {
-      list.append(el("option", { value: role.title }));
-      for (const alias of role.aliases.slice(0, 2)) list.append(el("option", { value: alias }));
+      for (const title of [role.title, ...role.aliases]) {
+        if (seen.has(title.toLowerCase())) continue;
+        seen.add(title.toLowerCase());
+        list.append(el("option", { value: title }));
+      }
       const b = el("button", { type: "button", class: "chip", text: role.title });
       b.addEventListener("click", () => { $("#target-role").value = role.title; });
       chips.append(b);
@@ -220,7 +232,7 @@ function scoreRing(score) {
   wrap.innerHTML = `
     <svg viewBox="0 0 148 148">
       <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#4f46e5"/><stop offset="100%" stop-color="#c026d3"/></linearGradient></defs>
+        <stop offset="0%" class="ring-stop-a"/><stop offset="100%" class="ring-stop-b"/></linearGradient></defs>
       <circle class="ring-track" cx="74" cy="74" r="${r}" fill="none" stroke-width="12"/>
       <circle class="ring-value" cx="74" cy="74" r="${r}" fill="none" stroke-width="12"
         stroke-dasharray="${c}" stroke-dashoffset="${c}"/>
@@ -252,6 +264,7 @@ function renderResults(d) {
         d.matched_role.title.toLowerCase() !== d.target_role.toLowerCase()
           ? chip(`matched from “${d.target_role}”`, "chip-muted") : null),
       el("div", { class: "chips" },
+        d.role_source === "generated" ? chip("✦ AI-generated role profile", "chip-warn") : null,
         chip(levelLabel, "chip-muted"),
         p.years_experience ? chip(`${p.years_experience} yrs experience`, "chip-muted") : null,
         chip(d.mode === "gemini" ? "Analysed by Gemini" : "Offline analysis", "chip-muted")),
@@ -308,7 +321,11 @@ function renderResults(d) {
         el("code", { text: t.node }),
         el("p", { text: t.detail })))));
 
-  out.replaceChildren(overview, skills, plan, resources, extras, trace);
+  const notice = d.notice
+    ? el("div", { class: "notice", role: "status" }, el("span", { class: "notice-icon", text: d.role_source === "generated" ? "✦" : "!" }), el("span", { text: d.notice }))
+    : null;
+
+  out.replaceChildren(...[notice, overview, skills, plan, resources, extras, trace].filter(Boolean));
   out.hidden = false;
   out.scrollIntoView({ behavior: "smooth", block: "start" });
 }

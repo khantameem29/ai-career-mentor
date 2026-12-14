@@ -30,9 +30,9 @@ def test_normalize_maps_variants():
 
 
 def test_normalize_all_dedupes_and_keeps_unknown():
-    canonical, unknown = normalize_all(["Python", "python3 scripting", "Golang", "Go", "Figma"])
+    canonical, unknown = normalize_all(["Python", "python3 scripting", "Golang", "Go", "Blender"])
     assert canonical == ["Python", "Go"]
-    assert unknown == ["Figma"]
+    assert unknown == ["Blender"]
 
 
 def test_catalog_names_are_unique():
