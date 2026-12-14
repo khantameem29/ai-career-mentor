@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Career Mentor</title>
+  <meta name="description" content="Upload your resume, pick a target role and get a skill-gap analysis with a personalised learning plan." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%236d5dfc'/><path d='M9 21l5-10 4 7 2-3 3 6' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script>
+    // Apply the saved (or system) theme before first paint to avoid a flash.
+    (function () {
+      var saved = localStorage.getItem("acm-theme");
+      var theme = saved || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 21l5-10 4 7 2-3 3 6" stroke="white" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        AI Career Mentor
+      </a>
+      <div class="topbar-right">
+        <span id="mode-badge" class="badge badge-muted" title="Which engine is generating the analysis">Connecting…</span>
+        <a class="ghost-link" href="https://github.com/khantameem29/ai-career-mentor" target="_blank" rel="noopener">GitHub</a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch theme" title="Switch dark / light">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8L6 18M18 6l1.8-1.8"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 019.5 3.5a8.5 8.5 0 1011 11z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <p class="eyebrow"><span class="dot"></span> RAG · LangGraph · Skill-gap analysis</p>
+      <h1>Find your skill gaps.<br /><span class="grad">Get a plan to close them.</span></h1>
+      <p class="lede">Upload your resume and name the role you want. The mentor matches it to a role profile, compares your skills, and builds a week-by-week learning plan with real resources and portfolio projects.</p>
+    </div>
+  </section>
+
+  <main class="wrap main">
+    <form id="analyze-form" class="card form-card" novalidate>
+      <div class="field">
+        <label for="target-role">Target role</label>
+        <input id="target-role" name="target_role" list="role-options" placeholder="Search any role: AI Engineer, Android developer, SOC analyst, Game developer…" required autocomplete="off" />
+        <datalist id="role-options"></datalist>
+        <p class="hint">Type any job title. Popular picks:</p>
+        <div id="role-chips" class="chips chips-suggest"></div>
+      </div>
+
+      <div class="field">
+        <div class="label-row">
+          <span class="label">Your profile</span>
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab active" data-tab="upload" role="tab" aria-selected="true">Upload resume</button>
+            <button type="button" class="tab" data-tab="paste" role="tab" aria-selected="false">Paste text</button>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="upload">
+          <label id="dropzone" class="dropzone" for="resume-file">
+            <input id="resume-file" name="resume" type="file" accept=".pdf,.txt,.md" hidden />
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span id="dropzone-text"><strong>Drop your resume here</strong> or click to browse<br /><small>PDF or TXT, up to 5 MB. Read inside your browser and never uploaded.</small></span>
+          </label>
+        </div>
+
+        <div class="tab-panel" data-panel="paste" hidden>
+          <textarea id="profile-text" name="profile_text" rows="8" placeholder="Paste your resume, LinkedIn summary or a list of your skills and projects…"></textarea>
+        </div>
+        <button type="button" id="sample-btn" class="link-btn">Try it with a sample profile →</button>
+      </div>
+
+      <div id="form-error" class="alert" hidden></div>
+
+      <button id="submit-btn" class="primary-btn" type="submit">
+        <span class="btn-label">Analyse my profile</span>
+        <span class="spinner" aria-hidden="true"></span>
+      </button>
+
+      <p class="hint privacy">🔒 Everything runs on your device. Your resume is never sent anywhere.</p>
+
+      <ol id="progress" class="progress" hidden>
+        <li data-step="analyze_profile">Reading your profile</li>
+        <li data-step="match_role">Matching your target role</li>
+        <li data-step="detect_gaps">Detecting skill gaps</li>
+        <li data-step="retrieve_resources">Retrieving learning resources</li>
+        <li data-step="plan">Writing your learning plan</li>
+      </ol>
+    </form>
+
+    <section id="results" class="results" hidden aria-live="polite"></section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      Runs entirely in your browser: Hugging Face embeddings via transformers.js, hybrid retrieval and skill-gap analysis. The <a href="https://github.com/khantameem29/ai-career-mentor">full version</a> adds FastAPI, LangGraph and Gemini.
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
