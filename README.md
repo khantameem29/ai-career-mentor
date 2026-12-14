@@ -24,7 +24,7 @@ AI Career Mentor matches a free-text target role ("GenAI engineer", "someone who
 - **Personalised learning plan**: Gemini writes a week-by-week plan, portfolio projects and interview tips that build on what the candidate already knows.
 - **Grounded resources**: every link comes from the knowledge base. The model is instructed not to invent courses or URLs.
 - **Live progress**: the LangGraph run streams node-by-node over Server-Sent Events.
-- **Neon dark and acid light themes**: animated, with a toggle that remembers your choice.
+- **Dark and light themes**: a clean, minimal interface with a toggle that remembers your choice.
 - **Works without an API key**: every LLM step has a deterministic fallback, so the app runs in an offline demo mode and recovers if a model call fails.
 
 ## How it works

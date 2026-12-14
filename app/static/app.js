@@ -237,7 +237,7 @@ function scoreRing(score) {
       <circle class="ring-value" cx="74" cy="74" r="${r}" fill="none" stroke-width="12"
         stroke-dasharray="${c}" stroke-dashoffset="${c}"/>
     </svg>`;
-  wrap.append(el("div", { class: "ring-label" }, el("div", {}, el("b", { text: String(score) }), el("span", { text: "MATCH SCORE" }))));
+  wrap.append(el("div", { class: "ring-label" }, el("div", {}, el("b", { text: String(score) }), el("span", { text: "MATCH" }))));
   requestAnimationFrame(() => requestAnimationFrame(() => {
     wrap.querySelector(".ring-value").style.strokeDashoffset = String(c * (1 - score / 100));
   }));
