@@ -79,3 +79,22 @@ def test_analyze_unknown_role_returns_notice(client):
     body = res.json()
     assert body["role_source"] == "closest_match"
     assert "marine biologist" in body["notice"]
+
+
+
+def test_check_llm_disables_a_broken_model():
+    from app.main import check_llm
+
+    class Broken:
+        def invoke(self, prompt):
+            raise RuntimeError("404 model gemini-old is not found")
+
+    class Working:
+        def invoke(self, prompt):
+            return "OK"
+
+    llm, error = check_llm(Broken())
+    assert llm is None and "not found" in error
+    working = Working()
+    assert check_llm(working) == (working, None)
+    assert check_llm(None) == (None, None)

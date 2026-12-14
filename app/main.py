@@ -34,12 +34,29 @@ def create_llm():
                                   temperature=0.2, max_retries=1, timeout=60)
 
 
+def check_llm(llm) -> tuple[object | None, str | None]:
+    """Make one tiny call at startup so a bad key or retired model is reported clearly,
+    instead of every request silently falling back to offline mode."""
+    if llm is None:
+        return None, None
+    try:
+        llm.invoke("Reply with the single word OK.")
+        return llm, None
+    except Exception as exc:  # noqa: BLE001
+        message = f"{type(exc).__name__}: {exc}"[:300]
+        if settings.google_api_key:
+            message = message.replace(settings.google_api_key, "***")
+        log.error("Gemini check failed for model %s, running offline: %s", settings.gemini_model, message)
+        return None, message
+
+
 class Mentor:
     """Holds the knowledge base and compiled graph for the lifetime of the app."""
 
-    def __init__(self, kb: KnowledgeBase, llm=None):
+    def __init__(self, kb: KnowledgeBase, llm=None, llm_error: str | None = None):
         self.kb = kb
         self.llm = llm
+        self.llm_error = llm_error
         self.graph = build_graph(kb, llm)
 
     @property
@@ -110,7 +127,8 @@ def extract_upload_text(filename: str, data: bytes) -> str:
 async def lifespan(app: FastAPI):
     log.info("Loading embedding model %s and indexing knowledge base...", settings.embedding_model)
     kb = await run_in_threadpool(KnowledgeBase, default_embeddings(settings.embedding_model))
-    app.state.mentor = Mentor(kb, create_llm())
+    llm, llm_error = await run_in_threadpool(check_llm, create_llm())
+    app.state.mentor = Mentor(kb, llm, llm_error)
     log.info("Ready in %s mode", app.state.mentor.mode)
     yield
 
@@ -123,7 +141,8 @@ app = FastAPI(title="AI Career Mentor", version="1.0.0",
 @app.get("/api/health")
 def health():
     mentor: Mentor = app.state.mentor
-    return {"status": "ok", "mode": mentor.mode, "roles": len(mentor.kb.roles),
+    return {"status": "ok", "mode": mentor.mode, "llm_error": mentor.llm_error,
+            "model": settings.gemini_model if mentor.llm else None, "roles": len(mentor.kb.roles),
             "resources": len(mentor.kb.resources), "chunks": mentor.kb.chunk_count}
 
 

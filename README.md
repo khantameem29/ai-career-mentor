@@ -78,7 +78,7 @@ The workflow is a LangGraph `StateGraph`:
 **AI:** LangGraph, LangChain, Google Gemini (structured output), Hugging Face `all-MiniLM-L6-v2` embeddings, FAISS
 **Backend:** Python, FastAPI, Pydantic, Server-Sent Events, pypdf
 **Frontend:** HTML, CSS and vanilla JavaScript (no build step)
-**Quality:** pytest (50 tests, including a stubbed LLM to test the Gemini and fallback paths), evaluation harness, GitHub Actions CI, Docker
+**Quality:** pytest (51 tests, including a stubbed LLM to test the Gemini and fallback paths), evaluation harness, GitHub Actions CI that also builds and smoke-tests the Docker image
 
 ## Run it locally
 
@@ -113,7 +113,7 @@ python -m eval.run_eval
 
 ## API
 
-Interactive docs are served at `/docs`.
+Interactive docs are served at `/docs`. `/api/health` also reports `llm_error` if the Gemini key or model could not be used at startup.
 
 | Method | Endpoint | Description |
 |---|---|---|

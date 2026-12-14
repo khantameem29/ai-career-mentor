@@ -56,6 +56,10 @@ async function loadMeta() {
     if (health.mode === "gemini") {
       badge.textContent = "Gemini · live";
       badge.className = "badge badge-live";
+    } else if (health.llm_error) {
+      badge.textContent = "Gemini unavailable · offline";
+      badge.className = "badge badge-offline";
+      badge.title = "The Gemini API key or model could not be used, so the app is running in offline mode.";
     } else {
       badge.textContent = "Offline demo mode";
       badge.className = "badge badge-offline";

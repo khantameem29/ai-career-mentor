@@ -22,3 +22,31 @@ jobs:
         run: pytest -q
       - name: Run evaluation
         run: python -m eval.run_eval
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build image
+        run: docker build -t ai-career-mentor .
+      - name: Start container
+        run: docker run -d --name acm -p 7860:7860 ai-career-mentor
+      - name: Wait until healthy
+        run: |
+          for i in $(seq 1 60); do
+            if curl -sf http://localhost:7860/api/health; then echo; exit 0; fi
+            sleep 3
+          done
+          docker logs acm
+          exit 1
+      - name: Smoke test the API and UI
+        run: |
+          curl -sf http://localhost:7860/ | grep -q "AI Career Mentor"
+          curl -sf -X POST http://localhost:7860/api/analyze \
+            -F target_role="AI Engineer" \
+            -F profile_text="Python developer with FastAPI, Docker and PostgreSQL. Built a RAG app with LangChain and FAISS." \
+            | grep -q '"matched_role":{"id":"ai-engineer"'
+          echo "Docker image serves the UI and a full analysis"
+      - name: Container logs
+        if: always()
+        run: docker logs acm || true
