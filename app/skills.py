@@ -85,7 +85,7 @@ CATALOG: tuple[Skill, ...] = (
     _s("NLP", "AI / ML", r"\bnlp\b", r"natural language processing"),
     _s("Computer Vision", "AI / ML", r"computer vision", r"\bopencv\b", r"\bcnns?\b"),
     _s("LLMs", "AI / ML", r"\bllms?\b", r"large language models?", r"generative ai", r"\bgen\s?ai\b",
-       r"\bgemini\b", r"\bgpt-?\d*\b", r"\bclaude\b"),
+       r"\bgemini\b", r"\bgpt-?\d*\b"),
     _s("Prompt Engineering", "AI / ML", r"prompt engineering", r"\bprompting\b"),
     _s("RAG", "AI / ML", r"\brag\b", r"retrieval[- ]augmented"),
     _s("LangChain", "AI / ML", r"\blangchain\b"),
